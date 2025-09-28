@@ -1,0 +1,30 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { startTransition } from "react";
+
+export default function ErrorPage({ error }: { error: Error }) {
+    const router = useRouter();
+
+    const handleRetry = () => {
+        startTransition(() => {
+            router.refresh();
+        });
+    };
+
+    return (
+        <div>
+            <h1 className="text-2xl font-bold">Error</h1>
+            <p className="mt-2 text-gray-600">
+                An error occurred while fetching the courses. Please try again later.
+            </p>
+            <p className="mt-2 text-red-600">{error.message}</p>
+            <button
+                className="rounded bg-red-600 px-3 py-1 text-white hover:bg-red-700"
+                onClick={handleRetry}
+            >
+                Retry
+            </button>
+        </div>
+    );
+}
