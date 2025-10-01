@@ -2,19 +2,21 @@
 
 import { useRouter } from "next/navigation";
 import { Bell } from "lucide-react"; // icon library (install: npm i lucide-react)
+import {
+  SignInButton,
+  SignUpButton,
+  SignedIn,
+  SignedOut,
+  UserButton,
+} from '@clerk/nextjs'
 
 export default function Header() {
   const router = useRouter();
 
-  const handleLogout = () => {
-    // later: clear auth state
-    router.push("/login");
-  };
-
   const toggleLang = () => {
     const lang = document.cookie.includes("locale=ar") ? "en" : "ar";
-    document.cookie = `locale=${lang}; path=/`; 
-    router.refresh(); 
+    document.cookie = `locale=${lang}; path=/`;
+    router.refresh();
   };
 
   return (
@@ -38,13 +40,22 @@ export default function Header() {
           <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500"></span>
         </button>
 
-        {/* Logout */}
-        <button
-          onClick={handleLogout}
-          className="rounded bg-indigo-600 px-3 py-1 text-white hover:bg-indigo-700"
-        >
-          Logout
-        </button>
+        {/* Clerk buttons */}
+        <SignedIn>
+          <UserButton />
+        </SignedIn>
+        <SignedOut>
+          <SignInButton oauthFlow="popup" mode="modal">
+            <button className="bg-[var(--primary)] text-white rounded-full font-medium text-sm sm:text-base h-8  sm:px-3 cursor-pointer">
+              Sign In
+            </button>
+          </SignInButton>
+          <SignUpButton>
+            <button className="bg-[var(--primary)] text-white rounded-full font-medium text-sm sm:text-base h-8  sm:px-3 cursor-pointer">
+              Sign Up
+            </button>
+          </SignUpButton>
+        </SignedOut>
       </div>
     </header>
   );

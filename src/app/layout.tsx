@@ -1,20 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "@/styles/globals.css";
-import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { mainMetadata } from "./metadata";
+import {
+  ClerkProvider
+} from '@clerk/nextjs'
+import { arSA, enUS } from "@clerk/localizations"; // Clerk provides some built-ins
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = mainMetadata;
 
@@ -25,11 +18,16 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const locale = await getLocale();
+  const clerkLocalization = locale === "ar" ? arSA : enUS;
 
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <ClerkProvider localization={clerkLocalization}>
+            {children}
+          </ClerkProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
