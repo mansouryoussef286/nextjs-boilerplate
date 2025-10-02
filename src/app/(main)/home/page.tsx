@@ -10,7 +10,7 @@ export default async function HomePage() {
   const t = await getTranslations(); // because server component
   // const t = await useTranslation(); // incase of client component
 
-  await new Promise((resolve) => setTimeout(resolve, 1500));
+  await new Promise((resolve) => setTimeout(resolve, 1000));
 
   return (
     <div>

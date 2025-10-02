@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 
 export default async function DashboardPage() {
-  await new Promise((resolve) => setTimeout(resolve, 1500));
+  await new Promise((resolve) => setTimeout(resolve, 100));
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
