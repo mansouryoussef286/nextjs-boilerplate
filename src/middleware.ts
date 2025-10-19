@@ -1,5 +1,5 @@
 import { withNonce } from "./middlewares/withNonce.middleware";
-import { withClerk } from "./middlewares/clerk.middleware copy";
+import { withClerk } from "./middlewares/clerk.middleware";
 import { chainMiddlewares } from "./middlewares/chainMiddleware";
 
 // nextjs middlewares only apply for the requests going to the nextjs server itself

@@ -1,24 +1,33 @@
 export const sidebarMenu = [
   {
-    id : 'home',
+    id: "home",
     title: "Home",
     value: "home",
     path: "/home",
-    items: []
+    items: [],
   },
   {
-    id : 'dashboard',
+    id: "dashboard",
     title: "Dashboard",
     value: "dashboard",
     path: "/dashboard",
-    items: []
+    items: [],
   },
   {
-    id : 'courses',
+    id: "courses",
     title: "Courses",
     value: "courses",
     path: "/courses",
-    items: []
+    items: [],
+  },
+  {
+    id: "admin",
+    title: "Admin",
+    value: "admin",
+    path: "/admin",
+    items: [
+      { label: "Users", path: "/admin/users" }
+    ],
   },
   {
     id: "fleet",
@@ -49,4 +58,4 @@ export const sidebarMenu = [
       { label: "Shifts", path: "/hr/shifts" },
     ],
   },
-]
+];
