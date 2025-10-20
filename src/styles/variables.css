@@ -14,7 +14,7 @@
 :root.dark {
   --background: #1a1a1a;
   --foreground: #f9fafb;
-  --primary: #3b82f6; /* blue-500 */
+  --primary: red; /* blue-500 */
   --secondary: #9ca3af; /* gray-400 */
   --border: #374151; /* gray-700 */
   --card: #111827; /* gray-900 */
