@@ -34,7 +34,7 @@ export default function Sidebar() {
         type="multiple"
         className="w-full"
         value={openItems}
-        onValueChange={setOpenItems} 
+        onValueChange={setOpenItems}
       >
         {sidebarMenu.map((menu) =>
           menu.items && menu.items.length > 0 ? (
@@ -46,11 +46,8 @@ export default function Sidebar() {
                     <li key={item.path}>
                       <Link
                         href={item.path}
-                        className={`block rounded px-2 py-1 hover:bg-gray-200 ${
-                          pathname === item.path
-                            ? "bg-gray-300 font-semibold"
-                            : ""
-                        }`}
+                        className={`block rounded px-2 py-1 hover:bg-gray-200 dark:hover:bg-gray-800
+                          ${pathname === item.path ? "bg-gray-300 dark:bg-gray-900 font-semibold" : ""}`}
                       >
                         {item.label}
                       </Link>
@@ -63,9 +60,9 @@ export default function Sidebar() {
             <div key={menu.id} className="py-1">
               <Link
                 href={menu.path!}
-                className={`block rounded px-2 py-1 hover:bg-gray-200 ${
-                  pathname === menu.path ? "bg-gray-300 font-semibold" : ""
-                }`}
+                className={`block rounded px-2 py-1 hover:bg-gray-200 dark:hover:bg-gray-800
+                   ${pathname === menu.path ? "bg-gray-300 dark:bg-gray-900 font-semibold" : ""}
+                `}
               >
                 {menu.title}
               </Link>

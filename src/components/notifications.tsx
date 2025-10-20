@@ -25,10 +25,10 @@ export default function NotificationBell() {
     const unreadCount = notifications.filter(n => !n.read).length;
 
     useEffect(() => {
-        const handleNewNotification = (newNotification: any) => {
+        const handleNewNotification = (newNotification: { message: string }) => {
             const notificationItem: Notification = {
                 id: Date.now(),
-                message: newNotification.message || newNotification.data,
+                message: newNotification.message,
                 read: false,
                 timestamp: new Date().toISOString(),
             };
@@ -104,7 +104,7 @@ export default function NotificationBell() {
                 <ScrollArea className="h-96">
                     {notifications.length === 0 ? (
                         <p className="text-center text-sm text-gray-500 p-8">
-                            You're all caught up! 🎉
+                            You&apos;re all caught up! 🎉
                         </p>
                     ) : (
                         <div>

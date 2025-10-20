@@ -15,7 +15,7 @@ export default async function HomePage() {
   return (
     <div>
       <h1 className="text-2xl font-bold">{t('Home')}</h1>
-      <p className="mt-2 text-gray-600">
+      <p className="mt-2 text-gray-600 dark:text-gray-300">
         Quick access to Fleet, Accounting, and HR modules will be here.
       </p>
     </div>

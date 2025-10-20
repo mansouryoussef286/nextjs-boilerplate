@@ -1,6 +1,6 @@
 import { io, Socket } from "socket.io-client";
 
-type Notification = any;
+type Notification = {message: string};
 type NotificationCallback = (notification: Notification) => void;
 
 class WebsocketManager {
@@ -79,7 +79,7 @@ class WebsocketManager {
       console.log(`❌ Subscriber removed. Total: ${this.subscribers.length}`);
     };
   }
-  
+
   private notifySubscribers(notification: Notification) {
     this.subscribers.forEach((callback) => {
       try {

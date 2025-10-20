@@ -18,7 +18,7 @@ export default async function CoursesPage() {
     return (
         <div>
             <h1 className="text-2xl font-bold">Courses</h1>
-            <div className="mt-2 text-gray-600">
+            <div className="mt-2 text-gray-600 dark:text-gray-300">
                 {/* render courses in cards */}
                 {courses.map((course) => (
                     <div key={course.Id} className="border p-4 rounded mb-4">

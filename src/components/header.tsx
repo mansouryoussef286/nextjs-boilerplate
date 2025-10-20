@@ -9,6 +9,7 @@ import {
   UserButton,
 } from '@clerk/nextjs';
 import NotificationBell from "./notifications";
+import { ThemeToggle } from "./themeToggle";
 
 export default function Header() {
   const router = useRouter();
@@ -20,12 +21,13 @@ export default function Header() {
   };
 
   return (
-    <header className="bg-white shadow p-4 flex items-center justify-between">
+    <header className="bg-white dark:bg-gray-800 shadow p-4 flex items-center justify-between">
       {/* Left: App name */}
       <h1 className="text-lg font-semibold">Logistics POC</h1>
 
       {/* Right: controls */}
       <div className="flex items-center gap-4">
+        <ThemeToggle />
         {/* Language toggle */}
         <button
           onClick={toggleLang}
