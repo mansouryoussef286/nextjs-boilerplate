@@ -7,6 +7,7 @@ import {
   ClerkProvider
 } from '@clerk/nextjs'
 import { arSA, enUS } from "@clerk/localizations"; // Clerk provides some built-ins
+import WebsocketConnector from "@/lib/websocket/websocketConnector";
 
 
 export const metadata: Metadata = mainMetadata;
@@ -25,6 +26,8 @@ export default async function RootLayout({
       <body>
         <NextIntlClientProvider>
           <ClerkProvider localization={clerkLocalization}>
+            <WebsocketConnector />
+
             {children}
           </ClerkProvider>
         </NextIntlClientProvider>

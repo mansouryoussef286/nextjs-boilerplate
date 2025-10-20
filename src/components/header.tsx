@@ -1,14 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Bell } from "lucide-react"; // icon library (install: npm i lucide-react)
 import {
   SignInButton,
   SignUpButton,
   SignedIn,
   SignedOut,
   UserButton,
-} from '@clerk/nextjs'
+} from '@clerk/nextjs';
+import NotificationBell from "./notifications";
 
 export default function Header() {
   const router = useRouter();
@@ -35,10 +35,7 @@ export default function Header() {
         </button>
 
         {/* Notifications */}
-        <button className="relative p-2 rounded-full hover:bg-gray-100">
-          <Bell className="h-5 w-5 text-gray-600" />
-          <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500"></span>
-        </button>
+        <NotificationBell />
 
         {/* Clerk buttons */}
         <SignedIn>
