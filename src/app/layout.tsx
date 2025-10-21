@@ -7,6 +7,7 @@ import { mainMetadata } from "./metadata";
 import WebsocketConnector from "@/lib/websocket/websocketConnector";
 import { ThemeProviderClient } from "@/components/themeProviderClient";
 import { ClerkProviderClient } from "@/components/ClerkProviderClient";
+import UpdateChecker from "./updateChecker";
 
 export const metadata: Metadata = mainMetadata;
 
@@ -25,7 +26,7 @@ export default async function RootLayout({
           <ThemeProviderClient>
             <ClerkProviderClient>
               <WebsocketConnector />
-
+              <UpdateChecker />
               {children}
             </ClerkProviderClient>
           </ThemeProviderClient>

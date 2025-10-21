@@ -7,6 +7,13 @@ export const sidebarMenu = [
     items: [],
   },
   {
+    id: "pwa",
+    title: "PWA",
+    value: "pwa",
+    path: "/pwa",
+    items: [],
+  },
+  {
     id: "dashboard",
     title: "Dashboard",
     value: "dashboard",
@@ -25,9 +32,7 @@ export const sidebarMenu = [
     title: "Admin",
     value: "admin",
     path: "/admin",
-    items: [
-      { label: "Users", path: "/admin/users" }
-    ],
+    items: [{ label: "Users", path: "/admin/users" }],
   },
   {
     id: "fleet",

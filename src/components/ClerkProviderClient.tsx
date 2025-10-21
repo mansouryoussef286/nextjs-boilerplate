@@ -32,7 +32,7 @@ export function ClerkProviderClient({ children }: { children: React.ReactNode })
         });
     }, [currentLocale, resolvedTheme]);
 
-    console.log(clerkLocalization, appearance?.baseTheme);
+    // console.log(clerkLocalization, appearance?.baseTheme);
     return (
         <ClerkProvider appearance={appearance} localization={clerkLocalization} >
             {children}
