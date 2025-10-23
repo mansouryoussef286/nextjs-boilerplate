@@ -28,7 +28,7 @@ export default function CreateWorkCommandPage() {
 
     console.log("Trip added:", newTrip, tripss);
 
-    router.push("/fleet/trips");
+    router.push("/others/trips");
   };
 
   return (

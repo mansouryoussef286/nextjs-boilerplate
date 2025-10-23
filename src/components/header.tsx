@@ -10,6 +10,7 @@ import {
 } from '@clerk/nextjs';
 import NotificationBell from "./notifications";
 import { ThemeToggle } from "./themeToggle";
+import { SidebarTrigger } from "./ui/sidebar";
 
 export default function Header() {
   const router = useRouter();
@@ -21,9 +22,12 @@ export default function Header() {
   };
 
   return (
-    <header className="bg-white dark:bg-gray-800 shadow p-4 flex items-center justify-between">
+    <header className="bg-white dark:bg-neutral-900 shadow p-4 flex items-center justify-between">
       {/* Left: App name */}
-      <h1 className="text-lg font-semibold">Logistics POC</h1>
+      <div className="flex">
+        <SidebarTrigger />
+        <h1 className="text-lg font-semibold">Nextjs POC</h1>
+      </div>
 
       {/* Right: controls */}
       <div className="flex items-center gap-4">

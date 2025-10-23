@@ -6,7 +6,7 @@ import style from '@/styles/loader.module.css'
 // for that we need to use a different approach the loading.tsx per page approach
 export default function LoadingPlaceholder() {
   return (
-    <div className="flex-1 p-6">
+    <div className="flex-1 p-6 w-full flex justify-center">
       <span className={style.loader}></span>
     </div>
   )

@@ -25,7 +25,7 @@ export default function TripsPage() {
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-bold">Trips</h2>
         <Button>
-          <Link href={'/fleet/trips/create-work-command'} >
+          <Link href={'/others/trips/create-work-command'} >
             + New Work Command
           </Link>
         </Button>

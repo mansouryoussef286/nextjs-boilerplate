@@ -1,66 +1,85 @@
-export const sidebarMenu = [
+import {
+  Home,
+  LucideProps,
+  Monitor, // Related to PWA/Mobile App
+  LayoutDashboard, // Related to Dashboard
+  GraduationCap, // Related to Courses
+  Shield, // Related to Admin/Security
+  Layers // General icon for 'Others' grouping
+} from "lucide-react";
+import { ForwardRefExoticComponent, RefAttributes } from "react";
+
+export type SubItem = { label: string; path: string; };
+export type MenuItem = {
+  id: string;
+  title: string;
+  path: string;
+  icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>;
+  items?: SubItem[];
+};
+
+export const sidebarMenu: MenuItem[] = [
   {
     id: "home",
     title: "Home",
-    value: "home",
     path: "/home",
+    icon: Home,
     items: [],
   },
   {
     id: "pwa",
     title: "PWA",
-    value: "pwa",
     path: "/pwa",
+    icon: Monitor,
     items: [],
   },
   {
     id: "dashboard",
     title: "Dashboard",
-    value: "dashboard",
     path: "/dashboard",
+    icon: LayoutDashboard,
     items: [],
   },
   {
     id: "courses",
     title: "Courses",
-    value: "courses",
     path: "/courses",
+    icon: GraduationCap,
     items: [],
   },
   {
     id: "admin",
     title: "Admin",
-    value: "admin",
     path: "/admin",
+    icon: Shield,
     items: [{ label: "Users", path: "/admin/users" }],
   },
   {
-    id: "fleet",
-    title: "Fleet Management",
-    value: "fleet",
+    id: "others",
+    title: "Others",
+    path: "/others",
+    icon: Layers,
     items: [
-      { label: "Vehicles", path: "/fleet/vehicles" },
-      { label: "Trips", path: "/fleet/trips" },
-      { label: "Maintenance", path: "/fleet/maintenance" },
+      // { label: "Vehicles", path: "/others/vehicles" },
+      { label: "Trips", path: "/others/trips" },
+      // { label: "Maintenance", path: "/others/maintenance" },
     ],
   },
-  {
-    id: "finance",
-    title: "Finance",
-    value: "finance",
-    items: [
-      { label: "Accounts", path: "/finance/accounts" },
-      { label: "Assets", path: "/finance/assets" },
-    ],
-  },
-  {
-    id: "hr",
-    title: "HR",
-    value: "hr",
-    items: [
-      { label: "Employees", path: "/hr/employees" },
-      { label: "Payroll", path: "/hr/payroll" },
-      { label: "Shifts", path: "/hr/shifts" },
-    ],
-  },
+  // {
+  //   id: "finance",
+  //   title: "Finance",
+  //   items: [
+  //     { label: "Accounts", path: "/finance/accounts" },
+  //     { label: "Assets", path: "/finance/assets" },
+  //   ],
+  // },
+  // {
+  //   id: "hr",
+  //   title: "HR",
+  //   items: [
+  //     { label: "Employees", path: "/hr/employees" },
+  //     { label: "Payroll", path: "/hr/payroll" },
+  //     { label: "Shifts", path: "/hr/shifts" },
+  //   ],
+  // },
 ];
